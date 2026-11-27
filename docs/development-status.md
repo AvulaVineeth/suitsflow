@@ -1,6 +1,6 @@
 # Development handoff
 
-Updated October 26, 2026.
+Updated November 27, 2026.
 
 ## Implemented and merged
 
@@ -13,14 +13,21 @@ Updated October 26, 2026.
 
 ## Current slice
 
-Document registration and processing controls `633939b` passed exact-commit CI
-and are merged, alongside the earlier library and extraction foundation.
-Current branch `feat/contract-review-graph` adds an internal LangGraph review path,
-strict evidence validation, bounded retries, current-membership checks and an
-injected model protocol. External tracing is explicitly disabled. No real model,
-API endpoint, review persistence, approval flow or durable checkpointing exists yet.
-Local validation: 151 tests passed, one Linux-only skip; lint, formatting and
-strict typing passed. Exact-commit CI must pass before merge. All model calls in tests are fake; AWS remains untouched.
+LangGraph contract-review foundation `3297272` passed CI and is merged.
+Current branch `feat/aws-terraform-foundation` prepares a personal AWS pilot in
+account 690816807114, us-east-1, using ECS (not EKS). The user wants minimum cost.
+Project-local AWS config/login caches are excluded from Git and Docker. Setup ran;
+Login and Identity have NOT run. No company config was read and no AWS APIs called.
+Terraform bootstrap creates a private state bucket; foundation adds a private
+versioned document bucket, ECR and an empty ECS cluster, with no running compute.
+No apply is authorized by an approved concrete plan yet. Personal non-root login,
+identity verification and cost/plan review remain prerequisites to provisioning.
+Offline Terraform bootstrap, foundation and bucket module validation pass in Linux;
+both mock-provider tests pass. Three fake-CLI credential-isolation/account-guard
+tests pass locally, along with formatting and lint checks.
+Windows provider IPC currently fails TLS verification; do not disable verification.
+Exact-commit CI gates merging this branch.
+See infra/README.md and scripts/Invoke-SuitsFlowAws.ps1 for the isolated workflow.
 
 Local Docker image refresh remains blocked by UnknownIssuer when downloading
 packages. Trying the container system trust store did not resolve it; no TLS
@@ -30,7 +37,7 @@ No live AWS calls were made; extraction jobs are tested with in-memory storage.
 
 ## Next slices
 
-1. Validate and merge the bounded contract-review graph.
+1. Complete Terraform foundation checks; personal sign-in and identity verification.
 2. Add durable review records, audits and background review jobs before API/UI exposure.
 3. Add a model adapter and semantic/prompt-injection evaluations; real Bedrock requires personal AWS confirmation.
 4. Continue revision upload UI, indexing, production identity and worker supervision.
@@ -45,6 +52,7 @@ Sample preview is independent of the backend and is not evidence of live storage
 GitHub Actions records validation for each commit.
 Development authentication remains local/test only. Real scanner signature
 freshness and production deployment are unverified. Do not inspect, restore or use
-company AWS credentials. Personal AWS integration requires explicit confirmation.
+company AWS credentials. Personal AWS account/region are confirmed; login, identity verification and an
+approved concrete infrastructure plan are still pending.
 The September 24 overnight session ended; later work is user-requested interactive
 development, not a resumed schedule.

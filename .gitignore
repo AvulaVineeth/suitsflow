@@ -27,3 +27,12 @@ frontend/dist/
 frontend/playwright-report/
 frontend/test-results/
 
+# Project-local authentication, tools, Terraform state and plans
+.local/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.auto.tfvars
+

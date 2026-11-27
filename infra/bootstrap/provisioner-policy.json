@@ -1,0 +1,39 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ProjectBucketProvisioning",
+      "Effect": "Allow",
+      "Action": ["s3:CreateBucket", "s3:Get*", "s3:ListBucket*", "s3:PutBucket*", "s3:PutEncryptionConfiguration", "s3:DeleteBucket*"],
+      "Resource": [
+        "arn:aws:s3:::suitsflow-690816807114-us-east-1-tfstate",
+        "arn:aws:s3:::suitsflow-690816807114-us-east-1-documents"
+      ]
+    },
+    {
+      "Sid": "RemoteStateObjects",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::suitsflow-690816807114-us-east-1-tfstate/pilot/*"
+    },
+    {
+      "Sid": "ProjectImageRepository",
+      "Effect": "Allow",
+      "Action": ["ecr:CreateRepository", "ecr:DescribeRepositories", "ecr:ListTagsForResource", "ecr:TagResource", "ecr:UntagResource", "ecr:PutImageTagMutability", "ecr:PutImageScanningConfiguration", "ecr:GetLifecyclePolicy", "ecr:PutLifecyclePolicy", "ecr:DeleteLifecyclePolicy"],
+      "Resource": "arn:aws:ecr:us-east-1:690816807114:repository/suitsflow/api"
+    },
+    {
+      "Sid": "ProjectCluster",
+      "Effect": "Allow",
+      "Action": ["ecs:CreateCluster", "ecs:DescribeClusters", "ecs:UpdateCluster", "ecs:UpdateClusterSettings", "ecs:TagResource", "ecs:UntagResource", "ecs:ListTagsForResource"],
+      "Resource": "arn:aws:ecs:us-east-1:690816807114:cluster/suitsflow-pilot"
+    },
+    {
+      "Sid": "EcsServiceLinkedRole",
+      "Effect": "Allow",
+      "Action": "iam:CreateServiceLinkedRole",
+      "Resource": "arn:aws:iam::690816807114:role/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS",
+      "Condition": { "StringEquals": { "iam:AWSServiceName": "ecs.amazonaws.com" } }
+    }
+  ]
+}

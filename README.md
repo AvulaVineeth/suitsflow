@@ -10,6 +10,12 @@ The project is built to demonstrate how modern GenAI systems can be engineered b
 
 ---
 
+## Personal AWS pilot
+
+Terraform for private S3 storage, ECR and an empty ECS cluster is prepared in
+[infra/](infra/README.md). Personal-account login and reviewed plans are required
+before provisioning. Running compute and database infrastructure are a later stage.
+
 ## LangGraph implementation status
 
 An internal contract-review graph now loads authorized saved text, calls an injected

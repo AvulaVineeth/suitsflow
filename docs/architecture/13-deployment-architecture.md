@@ -23,3 +23,19 @@ Terraform provisions environment-scoped infrastructure. CI validates formatting,
 ## Initial implementation
 
 Containerize the API and run the full vertical slice locally. Add Terraform and AWS deployment only after the local security, data, and agent contracts are covered by automated tests.
+
+
+## Personal pilot decision (November 27, 2026)
+
+Use account 690816807114 in us-east-1, isolated from workstation/company defaults.
+ECS Fargate is selected; Kubernetes/EKS is not required. Start with approximately
+five users and minimize fixed costs. Terraform provisioning is staged:
+
+1. State bucket, private document bucket, ECR and an empty ECS cluster.
+2. Runtime infrastructure only after an itemized plan: one API task, bounded
+   workers, a small RDS PostgreSQL instance, HTTPS and production identity.
+3. Increase replicas, database availability and worker capacity based on workload.
+
+Aurora, Redis, extra gateways and Kubernetes remain deferred. Single-replica and
+Single-AZ pilot choices trade availability for cost. No live infrastructure has
+been provisioned. [Setup and boundaries](../../infra/README.md).

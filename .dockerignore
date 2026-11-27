@@ -10,3 +10,9 @@ __pycache__
 postgres-data
 tests
 docs
+.local
+infra
+frontend/node_modules
+frontend/test-results
+*.tfstate*
+*.tfplan

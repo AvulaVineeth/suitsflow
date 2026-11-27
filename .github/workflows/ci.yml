@@ -9,6 +9,20 @@ permissions:
   contents: read
 
 jobs:
+  infrastructure:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        stack: [bootstrap, foundation, modules/private-bucket]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.17.2'
+      - run: terraform fmt -check -recursive infra
+      - run: terraform -chdir=infra/${{ matrix.stack }} init -backend=false -input=false
+      - run: terraform -chdir=infra/${{ matrix.stack }} validate
+      - run: terraform -chdir=infra/${{ matrix.stack }} test
   frontend:
     runs-on: ubuntu-latest
     defaults:
