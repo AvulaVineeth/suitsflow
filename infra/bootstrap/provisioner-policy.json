@@ -2,6 +2,12 @@
   "Version": "2012-10-17",
   "Statement": [
     {
+      "Sid": "PersonalBudgetAlerts",
+      "Effect": "Allow",
+      "Action": ["budgets:ViewBudget", "budgets:ModifyBudget", "budgets:TagResource", "budgets:UntagResource", "budgets:ListTagsForResource"],
+      "Resource": "arn:aws:budgets::690816807114:budget/suitsflow-personal-monthly"
+    },
+    {
       "Sid": "ProjectBucketProvisioning",
       "Effect": "Allow",
       "Action": ["s3:CreateBucket", "s3:Get*", "s3:ListBucket*", "s3:PutBucket*", "s3:PutEncryptionConfiguration", "s3:DeleteBucket*"],

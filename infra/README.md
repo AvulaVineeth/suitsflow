@@ -20,8 +20,15 @@ No cloud resources are created by those checks.
 No ECS services/tasks, NAT gateway, ALB, RDS, EKS, paid tracing or custom KMS key
 are provisioned by this stage. An empty ECS cluster has no ECS orchestration fee.
 This is not a zero-cost guarantee: uploaded objects/images, requests, applicable
-scanning and retained versions can incur charges. No budgets are configured yet;
-an alert destination is needed. Budgets notify, not enforce a hard spending cap.
+scanning and retained versions can incur charges. Terraform includes a $25 monthly
+account-wide cost budget, with actual alerts above 50%, 80% and 100%, plus a forecast
+alert above 100%. Account-wide coverage includes unrelated personal-account usage
+and avoids gaps from untagged resources. Alerts are not active until deployment.
+Budgets notify, not enforce a hard spending cap.
+
+Set `budget_email` in ignored `infra/foundation/personal.auto.tfvars` before planning
+the foundation. This machine's file has been prepared with the user's chosen email;
+the address is not committed. It will also be stored in private Terraform state.
 
 Document and state versions are retained. We do not expire authoritative files
 automatically. ECR expires only untagged images after 14 days; tagged releases are

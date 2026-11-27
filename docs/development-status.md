@@ -20,6 +20,8 @@ Project-local AWS config/login caches are excluded from Git and Docker. Setup ra
 Login and Identity have NOT run. No company config was read and no AWS APIs called.
 Terraform bootstrap creates a private state bucket; foundation adds a private
 versioned document bucket, ECR and an empty ECS cluster, with no running compute.
+Foundation also defines a $25 monthly account-wide budget with actual and forecast
+alerts. The chosen email is in ignored local tfvars, not committed; alerts are not live.
 No apply is authorized by an approved concrete plan yet. Personal non-root login,
 identity verification and cost/plan review remain prerequisites to provisioning.
 Offline Terraform bootstrap, foundation and bucket module validation pass in Linux;
