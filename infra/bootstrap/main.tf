@@ -8,7 +8,7 @@ terraform {
 provider "aws" {
   region              = "us-east-1"
   profile             = "suitsflow-personal"
-  allowed_account_ids = ["690816807114"]
+  allowed_account_ids = [var.aws_account_id]
   default_tags { tags = { Project = "SuitsFlow", Environment = "pilot", ManagedBy = "Terraform" } }
 }
 
@@ -16,7 +16,16 @@ provider "aws" {
 # Keep its state private and backed up; migrate it only after the bucket exists.
 module "state" {
   source = "../modules/private-bucket"
-  name   = "suitsflow-690816807114-us-east-1-tfstate"
+  name   = "suitsflow-${var.aws_account_id}-us-east-1-tfstate"
 }
 
 output "state_bucket" { value = module.state.name }
+
+variable "aws_account_id" {
+  description = "Expected AWS account for this deployment."
+  type        = string
+  validation {
+    condition     = can(regex("^[0-9]{12}$", var.aws_account_id))
+    error_message = "Supply the 12-digit deployment account ID."
+  }
+}

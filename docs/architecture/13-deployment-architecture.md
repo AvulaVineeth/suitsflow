@@ -27,7 +27,7 @@ Containerize the API and run the full vertical slice locally. Add Terraform and 
 
 ## Personal pilot decision (November 27, 2026)
 
-Use account 690816807114 in us-east-1, isolated from workstation/company defaults.
+Use the dedicated project account in us-east-1, isolated from workstation/company defaults.
 ECS Fargate is selected; Kubernetes/EKS is not required. Start with approximately
 five users and minimize fixed costs. Terraform provisioning is staged:
 

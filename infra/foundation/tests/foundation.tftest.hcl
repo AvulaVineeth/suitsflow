@@ -1,7 +1,8 @@
 mock_provider "aws" {}
 
 variables {
-  budget_email = "budget@example.com"
+  aws_account_id = "222222222222"
+  budget_email   = "budget@example.com"
 }
 
 run "low_cost_foundation" {

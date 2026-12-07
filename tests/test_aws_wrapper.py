@@ -12,9 +12,9 @@ import pytest
 @pytest.mark.parametrize(
     ("account", "arn", "success"),
     [
-        ("690816807114", "arn:aws:iam::690816807114:user/suitsflow-developer", True),
+        ("222222222222", "arn:aws:iam::222222222222:user/suitsflow-developer", True),
         ("111111111111", "arn:aws:iam::111111111111:user/other", False),
-        ("690816807114", "arn:aws:iam::690816807114:root", False),
+        ("222222222222", "arn:aws:iam::222222222222:root", False),
     ],
 )
 def test_project_wrapper_isolates_credentials_and_checks_identity(tmp_path, account, arn, success):
@@ -70,6 +70,7 @@ def test_project_wrapper_isolates_credentials_and_checks_identity(tmp_path, acco
         timeout=30,
     )
     assert setup.returncode == 0, setup.stderr
+    (tmp_path / ".local/aws/account-id").write_text("222222222222\n", encoding="ascii")
     identity = subprocess.run(
         [pwsh, "-NoProfile", "-File", str(harness), "Identity"],
         env=environment,

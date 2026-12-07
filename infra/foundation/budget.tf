@@ -10,7 +10,7 @@ variable "budget_email" {
 
 # Account-wide coverage avoids missing untagged resources or unactivated cost tags.
 resource "aws_budgets_budget" "personal_monthly" {
-  account_id   = "690816807114"
+  account_id   = var.aws_account_id
   name         = "suitsflow-personal-monthly"
   budget_type  = "COST"
   limit_amount = "25"
