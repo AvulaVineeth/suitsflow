@@ -1,0 +1,8 @@
+SAMPLE SERVICES AGREEMENT
+Provider: Alder Systems
+Customer: Juniper Studio
+
+1. Term. Services run from January 1 through December 31.
+2. Renewal. This agreement renews automatically for one year.
+3. Notice. Either party may stop renewal by giving 30 days' written notice.
+4. Fees. The customer pays USD 500 per month.

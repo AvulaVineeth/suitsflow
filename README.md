@@ -16,6 +16,20 @@ npm run dev
 
 Open [the local preview](http://127.0.0.1:5173). Choose a sample document, inspect its revisions and processing status, then select **Read saved text** on a cleared revision. The preview uses bundled fixtures and runs without credentials or a backend. [Frontend setup and API mode](frontend/README.md)
 
+## Try the LangGraph review
+
+With Python 3.11+ and uv, run this from the repository root:
+
+```sh
+uv run --locked python examples/review/demo.py
+```
+
+The demo runs the actual review graph on a [synthetic contract](examples/review/sample-contract.txt)
+with scripted model replies. The graph accepts a finding quoting the **30-day**
+notice clause, then rejects a second response that changes it to **90 days** at
+the same offsets. No AWS credentials, model API key, or database are required.
+[How the graph validates evidence](docs/learning-review-graph.md)
+
 ## How it works
 
 ```mermaid

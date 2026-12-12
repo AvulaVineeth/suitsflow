@@ -77,6 +77,14 @@ review records, audit events, approval/resume flow or external tracing is config
 Graph state exists in memory for one invocation. Process interruption loses it.
 No review is yet exposed to users or persisted as an audited business record.
 
+## Run the demo
+
+From the repository root, run `uv run --locked python examples/review/demo.py`.
+The demo loads a synthetic saved extraction and uses a scripted model. It runs
+the graph twice to show an exact quotation being accepted and an altered notice
+period being rejected. A public fixture stands in for the authenticated source,
+so this exercises graph validation without a database or remote service.
+
 ## Run the focused tests
 
 ```sh
