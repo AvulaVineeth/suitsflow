@@ -4,6 +4,8 @@ SuitsFlow is a contract document library and AI review prototype. It preserves t
 
 ## Try the document library
 
+![SuitsFlow sample preview showing the document library, revision processing status, and saved contract text](docs/assets/document-library-demo.gif)
+
 Use Node.js 24. From the repository root:
 
 ```sh
